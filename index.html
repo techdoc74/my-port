@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Williams Ihechi | Front-End Developer</title>
-    <meta name="description" content="Williams Ihechi - Front-End Developer portfolio. Showcasing projects, skills, and contact information.">
+    <title>Williams Ihechi | Full-Stack Developer</title>
+    <meta name="description" content="Williams Ihechi is a full-stack developer building responsive web applications with React, JavaScript, Node.js, HTML, and CSS.">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
-    <meta name="keywords" content="Williams Ihechi, Front-End Developer, Full-Stack Developer, Web Developer, Portfolio, React, JavaScript, HTML, CSS">
+    <meta name="keywords" content="Williams Ihechi, Full-Stack Developer, Web Developer, Portfolio, React, JavaScript, Node.js, HTML, CSS">
     <meta name="author" content="Williams Ihechi">
     <meta name="robots" content="index, follow">
     <meta name="language" content="English">
@@ -20,9 +20,9 @@
       "@type": "Person",
       "name": "Williams Ihechi",
       "url": "https://ihechiport.netlify.app/",
-      "jobTitle": "Front-End Developer",
-      "description": "Full-Stack Developer specializing in React, JavaScript, and responsive web design",
-      "image": "https://ihechiport.netlify.app/myport2.png",
+      "jobTitle": "Full-Stack Developer",
+      "description": "Full-stack developer specializing in React, JavaScript, Node.js, and responsive web applications",
+      "image": "https://ihechiport.netlify.app/suitme.jpeg",
       "sameAs": [
         "https://www.linkedin.com/in/ihechi-williams-a1b893276",
         "https://github.com/techdoc74",
@@ -35,16 +35,16 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://ihechiport.netlify.app/">
-    <meta property="og:title" content="Williams Ihechi | Front-End Developer">
-    <meta property="og:description" content="Williams Ihechi - Front-End Developer portfolio. Showcasing projects, skills, and contact information.">
-    <meta property="og:image" content="https://ihechiport.netlify.app/myport2.png">
+    <meta property="og:title" content="Williams Ihechi | Full-Stack Developer">
+    <meta property="og:description" content="Full-stack developer portfolio featuring responsive web applications, APIs, and modern JavaScript projects.">
+    <meta property="og:image" content="https://ihechiport.netlify.app/suitme.jpeg">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://ihechiport.netlify.app/">
-    <meta name="twitter:title" content="Williams Ihechi | Front-End Developer">
-    <meta name="twitter:description" content="Williams Ihechi - Front-End Developer portfolio. Showcasing projects, skills, and contact information.">
-    <meta name="twitter:image" content="https://ihechiport.netlify.app/myport2.png">
+    <meta name="twitter:title" content="Williams Ihechi | Full-Stack Developer">
+    <meta name="twitter:description" content="Full-stack developer portfolio featuring responsive web applications, APIs, and modern JavaScript projects.">
+    <meta name="twitter:image" content="https://ihechiport.netlify.app/suitme.jpeg">
 
     <link rel="stylesheet" href="port.css"> <!-- Keeping your original CSS file name -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -65,7 +65,7 @@
     <header class="main-header">
         <nav class="main-nav">
             <a href="#home" class="nav-logo">TECHDOC</a>
-            <ul class="nav-links">
+            <ul class="nav-links" id="primary-navigation">
                 <li><a href="#home" class="nav-link">Home</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#projects" class="nav-link">Projects</a></li>
@@ -74,7 +74,7 @@
             <button class="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle theme">
                 <i class="fa-solid fa-moon"></i>
             </button>
-            <button class="nav-toggle" aria-label="Open navigation">
+            <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="primary-navigation">
                 <i class="fa-solid fa-bars"></i>
             </button>
         </nav>
@@ -85,19 +85,20 @@
         <section id="home" class="hero-section" data-aos="fade-down">
             <div class="hero-content">
                 <h1>Hi, I'm Williams Ihechi <span class="wave">👋</span></h1>
-                <p class="subtitle">A Full-Stack Developer Turning Ideas Into Reality.</p>
-                <p class="tagline">I build interactive, scalable, and accessible web experiences that users love.</p>
+                <p class="subtitle">Full-Stack Developer</p>
+                <p class="tagline">I build responsive, accessible web applications with React, JavaScript, and Node.js.</p>
+                <p class="availability"><i class="fa-solid fa-circle-check"></i> Available for full-time roles and freelance projects</p>
                 <div class="hero-actions">
-                    <a href="#projects" class="cta-button">View My Work</a>
+                    <a href="#projects" class="cta-button">View My Projects</a>
                     <div class="hero-socials">
-                        <a href="https://www.linkedin.com/in/ihechi-williams-a1b893276" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
-                        <a href="https://github.com/techdoc74" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                        <a href="https://x.com/TechDocjosh74" target="_blank" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="https://www.linkedin.com/in/ihechi-williams-a1b893276" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                        <a href="https://github.com/techdoc74" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://x.com/TechDocjosh74" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
                     </div>
                 </div>
             </div>
             <div class="profile-img-container" data-aos="fade-left" data-aos-delay="200">
-                <img class="profile-img" src="me2.jpg" alt="A profile picture of Williams Ihechi">
+                <img class="profile-img" src="suitme.jpeg" alt="Williams Ihechi in a professional suit">
                 <span class="verified-badge" title="Available for hire"><i class="fa-solid fa-circle-check"></i></span>
             </div>
         </section>
@@ -111,10 +112,10 @@
             <div class="about-content">
                 <div class="about-text">
                     <p>
-                        I'm a passionate and detail-oriented Full-Stack Developer with a love for crafting visually stunning and user-friendly digital experiences. My journey began with a curiosity for how things work on the web, which evolved into a career building responsive, interactive, and accessible applications that delight users and meet business goals.
+                        I'm a full-stack developer focused on creating practical, reliable web applications from interface to server. I use React and modern JavaScript for responsive front ends and Node.js for APIs and application logic.
                     </p>
                     <p>
-                        I thrive on learning new technologies, collaborating with creative minds, and solving complex problems. If you're looking for a dedicated developer to bring your digital vision to life, let's connect!
+                        I enjoy turning requirements into maintainable features, debugging complex interactions, and building experiences that work well across devices. I'm currently open to graduate, junior, and entry-level full-stack opportunities.
                     </p>
                     <a href="Williams Ihechi Damilola.docx" download class="cta-button">
                         <i class="fa-solid fa-file-arrow-down"></i> Download Resume
@@ -137,8 +138,8 @@
                 
                 <!-- Personal Gallery -->
                 <div class="personal-gallery" data-aos="fade-up" data-aos-delay="200">
-                    <h3>Behind the Code</h3>
-                    <p class="gallery-subtitle">Get to know the developer behind the projects</p>
+                    <h3>About My Work</h3>
+                    <p class="gallery-subtitle">Development, collaboration, and continuous learning</p>
                     <div class="gallery-grid">
                         <div class="gallery-item">
                             <img src="aidressed.jpeg" alt="Williams Ihechi - Professional headshot" loading="lazy">
@@ -164,6 +165,36 @@
                                 <span>Community</span>
                             </div>
                         </div>
+                        <div class="gallery-item">
+                            <img src="blue.jpeg" alt="Williams Ihechi in a blue shirt outdoors" loading="lazy">
+                            <div class="gallery-overlay">
+                                <span>Everyday Life</span>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="defense.jpeg" alt="Williams Ihechi standing at a presentation venue" loading="lazy">
+                            <div class="gallery-overlay">
+                                <span>Learning</span>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="coper.jpeg" alt="Williams Ihechi in a casual portrait" loading="lazy">
+                            <div class="gallery-overlay">
+                                <span>Life Beyond Code</span>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="WhatsApp Image 2026-12-23 at 4.09.56 PM.jpeg" alt="Williams Ihechi outdoors" loading="lazy">
+                            <div class="gallery-overlay">
+                                <span>Campus Life</span>
+                            </div>
+                        </div>
+                        <div class="gallery-item">
+                            <img src="WhatsApp Image 2026-12-23 at 4.09.57 PM.jpeg" alt="Williams Ihechi at a social or learning venue" loading="lazy">
+                            <div class="gallery-overlay">
+                                <span>Moments</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -178,26 +209,25 @@
             
             <!-- Project Filter -->
             <div class="project-filters" data-aos="fade-up" data-aos-delay="50">
-                <button class="filter-btn active" data-filter="all">All</button>
-                <button class="filter-btn" data-filter="react">React</button>
-                <button class="filter-btn" data-filter="javascript">JavaScript</button>
-                <button class="filter-btn" data-filter="html-css">HTML & CSS</button>
+                <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+                <button class="filter-btn" data-filter="javascript" aria-pressed="false">JavaScript</button>
+                <button class="filter-btn" data-filter="html-css" aria-pressed="false">HTML & CSS</button>
+                <button class="filter-btn" data-filter="nodejs" aria-pressed="false">Node.js</button>
             </div>
 
             <div class="project-grid">
                 <div class="project-card" data-filter="html-css" data-aos="fade-up" data-aos-delay="100">
                     <div class="project-image">
-                        <img src="electroic.png" alt="Screenshot of an electronic shop landing page" loading="lazy">
+                        <img src="electroic.png" alt="Screenshot of an electrical consultant website" loading="lazy">
                     </div>
                     <div class="project-info">
-                        <h3>Electronic Shop Landing Page</h3>
-                        <p>A mobile-first landing page for an electronics shop, featuring product listings and a clean UI.</p>
+                        <h3>Electrical Consultant Website</h3>
+                        <p>A responsive service website that presents electrical consulting services in a clear, mobile-friendly layout.</p>
                         <div class="tech-stack">
                             <span>HTML</span><span>CSS</span><span>JavaScript</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://your-demo-link.com" target="_blank" class="project-link" aria-label="Live Demo">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                            <a href="https://github.com/techdoc74/your-repo-1" target="_blank" class="project-link" aria-label="GitHub Repository">GitHub <i class="fa-brands fa-github"></i></a>
+                            <a href="https://github.com/techdoc74/EG" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub Repository for Electrical Consultant Website">View Code <i class="fa-brands fa-github"></i></a>
                         </div>
                     </div>
                 </div>
@@ -212,8 +242,8 @@
                             <span>HTML</span><span>CSS</span><span>JavaScript</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://neema-taste-site.netlify.app/" target="_blank" class="project-link" aria-label="Live Demo">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                            <a href="https://github.com/techdoc74/neema-taste-website" target="_blank" class="project-link" aria-label="GitHub Repository">GitHub <i class="fa-brands fa-github"></i></a>
+                            <a href="https://neema-taste-site.netlify.app/" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Live Demo for Restaurant Landing Page">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            <a href="https://github.com/techdoc74/neema-taste-website" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub Repository for Restaurant Landing Page">GitHub <i class="fa-brands fa-github"></i></a>
                         </div>
                     </div>
                 </div>
@@ -228,8 +258,20 @@
                             <span>HTML</span><span>CSS</span><span>JavaScript</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://ihechiport.netlify.app/" target="_blank" class="project-link" aria-label="Live Demo">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
-                            <a href="https://github.com/techdoc74/my-port" target="_blank" class="project-link" aria-label="GitHub Repository">GitHub <i class="fa-brands fa-github"></i></a>
+                            <a href="https://ihechiport.netlify.app/" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="Live Demo for Personal Portfolio">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                            <a href="https://github.com/techdoc74/my-port" target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub Repository for Personal Portfolio">GitHub <i class="fa-brands fa-github"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card" data-filter="nodejs" data-aos="fade-up" data-aos-delay="400">
+                    <div class="project-info">
+                        <h3>UniLodge Backend</h3>
+                        <p>A Node.js backend project providing server-side application logic for a student accommodation platform.</p>
+                        <div class="tech-stack">
+                            <span>Node.js</span><span>JavaScript</span><span>REST APIs</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/techdoc74/unilodge-backend." target="_blank" rel="noopener noreferrer" class="project-link" aria-label="GitHub Repository for UniLodge Backend">View Code <i class="fa-brands fa-github"></i></a>
                         </div>
                     </div>
                 </div>
@@ -242,13 +284,17 @@
                 <h2>Get in Touch</h2>
                 <p>Have a project in mind or just want to say hi? My inbox is open!</p>
             </div>
-            <form action="https://formspree.io/f/xeokakyw" method="POST" id="contactForm" class="contact-form">
+            <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/" id="contactForm" class="contact-form">
+                <input type="hidden" name="form-name" value="contact">
+                <p class="hidden-field" aria-hidden="true">
+                    <label>Do not fill this out: <input name="bot-field"></label>
+                </p>
                 <div class="form-group">
                     <input type="text" name="name" placeholder="Your Name" required aria-label="Your Name">
                     <span class="form-error" role="alert"></span>
                 </div>
                 <div class="form-group">
-                    <input type="email" name="_replyto" placeholder="Your Email" required aria-label="Your Email">
+                    <input type="email" name="email" placeholder="Your Email" required aria-label="Your Email">
                     <span class="form-error" role="alert"></span>
                 </div>
                 <div class="form-group">
@@ -259,6 +305,10 @@
                     <span>Send Message</span>
                     <i class="fa-solid fa-paper-plane"></i>
                 </button>
+                <div id="formError" class="form-error form-error-message" role="alert" style="display:none;">
+                    The form could not be sent. Please email
+                    <a href="mailto:williamsihechidamilola@gmail.com">williamsihechidamilola@gmail.com</a>.
+                </div>
             </form>
             <div id="thankYouMessage" class="success-message" style="display:none; text-align: center; margin-top:1.5rem; color: #ADFFD8; font-size:1.2rem; font-weight:600;">
                 ✓ Thank you for reaching out! I will get back to you soon.

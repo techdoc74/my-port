@@ -50,6 +50,14 @@ body {
     transition: background-color var(--transition-normal), color var(--transition-normal);
 }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--accent-color);
+    outline-offset: 3px;
+}
+
 ::-webkit-scrollbar {
     width: 8px;
 }
@@ -332,7 +340,18 @@ main {
     font-size: 1.1rem;
     color: var(--text-muted-color);
     max-width: 500px;
-    margin-bottom: 2rem;
+    margin-bottom: 0.75rem;
+}
+
+.availability {
+    color: var(--accent-color);
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin: 0 0 1.75rem;
+}
+
+.availability i {
+    margin-right: 0.35rem;
 }
 
 .hero-actions {
@@ -694,6 +713,24 @@ main {
     display: block;
 }
 
+.hidden-field {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.form-error-message {
+    color: #FF6B6B;
+    line-height: 1.5;
+}
+
+.form-error-message a {
+    color: inherit;
+    font-weight: 700;
+}
+
 .contact-form button[type="submit"] {
     align-self: flex-start;
 }
@@ -926,5 +963,16 @@ main {
     }
     .personal-gallery h3 {
         font-size: 1.1rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
 }

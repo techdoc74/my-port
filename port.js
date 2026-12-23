@@ -43,6 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (navToggle && navLinks) {
         navToggle.addEventListener('click', () => {
             navLinks.classList.toggle('active');
+            navToggle.setAttribute('aria-expanded', navLinks.classList.contains('active') ? 'true' : 'false');
             const icon = navToggle.querySelector('i');
             if (navLinks.classList.contains('active')) {
                 icon.classList.remove('fa-bars');
@@ -58,6 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
             link.addEventListener('click', () => {
                 if (navLinks.classList.contains('active')) {
                     navLinks.classList.remove('active');
+                    navToggle.setAttribute('aria-expanded', 'false');
                     navToggle.querySelector('i').classList.remove('fa-xmark');
                     navToggle.querySelector('i').classList.add('fa-bars');
                 }
@@ -93,8 +95,12 @@ document.addEventListener('DOMContentLoaded', () => {
     filterBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             // Update active button
-            filterBtns.forEach(b => b.classList.remove('active'));
+            filterBtns.forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-pressed', 'false');
+            });
             btn.classList.add('active');
+            btn.setAttribute('aria-pressed', 'true');
             
             const filterValue = btn.getAttribute('data-filter');
             
@@ -132,6 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // ============ Contact Form Handling ============
     const contactForm = document.getElementById('contactForm');
     const thankYouMessage = document.getElementById('thankYouMessage');
+    const formError = document.getElementById('formError');
     
     if (contactForm) {
         contactForm.addEventListener('submit', async (e) => {
@@ -139,20 +146,42 @@ document.addEventListener('DOMContentLoaded', () => {
             
             const submitBtn = contactForm.querySelector('button[type="submit"]');
             const originalText = submitBtn.innerHTML;
+            if (formError) {
+                formError.style.display = 'none';
+            }
+
+            const hostname = window.location.hostname;
+            const isLocalPreview = hostname === 'localhost'
+                || hostname === '127.0.0.1'
+                || hostname === '::1'
+                || /^192\.168\./.test(hostname)
+                || /^10\./.test(hostname)
+                || /^172\.(1[6-9]|2\d|3[01])\./.test(hostname);
+
+            if (isLocalPreview) {
+                submitBtn.setAttribute('aria-busy', 'false');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+                if (formError) {
+                    formError.innerHTML = 'Local preview does not process form submissions. Please email <a href="mailto:williamsihechidamilola@gmail.com">williamsihechidamilola@gmail.com</a> or test the form after deployment.';
+                    formError.style.display = 'block';
+                }
+                return;
+            }
             
             try {
                 submitBtn.setAttribute('aria-busy', 'true');
                 submitBtn.disabled = true;
                 submitBtn.innerHTML = '<span>Sending...</span><i class="fa-solid fa-paper-plane"></i>';
                 
-                // Formspree automatically handles the form submission
-                const formData = new FormData(contactForm);
-                const response = await fetch('https://formspree.io/f/xeokakyw', {
+                // Netlify Forms handles submissions for the deployed Netlify site.
+                const formData = new URLSearchParams(new FormData(contactForm));
+                const response = await fetch('/', {
                     method: 'POST',
-                    body: formData,
                     headers: {
-                        'Accept': 'application/json'
-                    }
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: formData.toString()
                 });
                 
                 if (response.ok) {
@@ -176,7 +205,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 submitBtn.setAttribute('aria-busy', 'false');
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalText;
-                alert('There was an error sending your message. Please try again.');
+                if (formError) {
+                    formError.style.display = 'block';
+                }
             }
         });
 
